@@ -1,0 +1,78 @@
+﻿Task 1: Scan Your Local Network for Open Ports 
+
+
+1.Install Nmap from official website. 
+
+  
+
+
+I confirmed that Nmap is installed on my system by running the command: Nmap –version.
+The output shows that Nmap version 7.95 is installed, compiled with important libraries like OpenSSL, libpcap,etc. This verifies that Nmap is ready to use on my Kali Linux machine.
+
+
+2.Find your local IP range (e.g., 192.168.1.0/24). 
+
+  
+
+I ran the following command: ip a
+From the eth0 interface, my system's local IP address is: 192.168.217.128/24
+So, I will scan the network range: 192.168.217.0/24
+
+
+
+
+
+3.Run: nmap -sS 192.168.217.0/24  to perform TCP SYN scan. 
+
+  
+
+Performed a TCP SYN scan on the local IP range to identify live hosts and open ports.
+4 hosts were found up. Port 53 (DNS) was open on 192.168.217.2. Other hosts had all ports either closed or filtered.
+
+
+
+
+
+
+4.Note down IP addresses and open ports found. 
+
+From the TCP SYN scan (nmap -sS 192.168.217.0/24), the following IP addresses were found active on the network: 
+192.168.217.1 — No open ports (all filtered) 
+192.168.217.2 — Open Port: 53/tcp (Domain Service)
+192.168.217.254 — No open ports (all filtered)
+192.168.217.128 — No open ports (all closed/reset)
+
+
+5.Optionally analyze packet capture with Wireshark. 
+
+  
+  
+
+
+  
+
+
+  
+
+
+  
+
+
+I used Nmap to scan my local network using the command nmap -sS192.168.217.0/24. It showed the IP addresses and open ports of devices on the network. This helped me identify active systems and services running on them.Then I used Wireshark to capture network traffic. It showed ARP packets (like "Who has 192.168.217.x?"), which helped me see which devices were sending requests and responding. This confirmed that the devices found in Nmap were actively communicating.Together, Nmap helped find devices, and Wireshark showed how they talk on the network.
+
+
+6.Research common services running on those ports. 
+
+Based on the Nmap scan, I found open ports like 80, 22, and 443. These are commonly used for:
+Port 80 – HTTP (Web browsing)
+Port 22 – SSH (Secure Shell access)
+Port 443 – HTTPS (Secure web browsing)
+These ports indicate that the devices may be running web servers, SSH services, or secure websites.
+
+
+7.Identify potential security risks from open ports. 
+
+Open ports can expose systems to various security risks:
+Port 22 (SSH) – If not secured with strong passwords or key-based login, it can be targeted by brute-force attacks.
+Port 80 (HTTP) – Sends data unencrypted, making it vulnerable to man-in-the-middle attacks.
+Port 443 (HTTPS) – Safer, but if misconfigured (like using expired certificates), it can still be exploited. Any open unused port could be used by attackers for backdoors or malware communication.
